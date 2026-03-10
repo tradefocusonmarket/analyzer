@@ -72,6 +72,7 @@
             margin-bottom: 8px;
             background: linear-gradient(135deg, var(--blue), var(--cyan));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent
         }
 
@@ -159,6 +160,7 @@
             font-weight: 800;
             background: linear-gradient(135deg, var(--blue), var(--cyan));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent
         }
 
@@ -750,6 +752,205 @@
             background: var(--bg4);
             border-radius: 3px
         }
+
+        /* Tutorial Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 23, 0.92);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center
+        }
+
+        .modal-overlay.active {
+            display: flex
+        }
+
+        .modal-box {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 860px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.15)
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .modal-close {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text2);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s
+        }
+
+        .modal-close:hover {
+            border-color: var(--red);
+            color: var(--red)
+        }
+
+        .modal-body {
+            padding: 28px;
+            overflow-y: auto;
+            flex: 1
+        }
+
+        .modal-body h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--cyan);
+            margin: 24px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .modal-body h3:first-child {
+            margin-top: 0
+        }
+
+        .modal-body h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--purple);
+            margin: 16px 0 8px;
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        .modal-body p {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 12px
+        }
+
+        .modal-body .tut-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 16px;
+            font-size: 12px
+        }
+
+        .modal-body .tut-table th {
+            text-align: left;
+            padding: 8px 12px;
+            background: var(--bg3);
+            color: var(--cyan);
+            font-weight: 600;
+            border: 1px solid var(--border);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        .modal-body .tut-table td {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: top
+        }
+
+        .modal-body .tut-table tr:hover td {
+            background: rgba(59, 130, 246, 0.03)
+        }
+
+        .modal-body .key-insight {
+            padding: 12px 16px;
+            background: rgba(245, 158, 11, 0.06);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: var(--yellow);
+            line-height: 1.6
+        }
+
+        .modal-body .tut-tip {
+            padding: 12px 16px;
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: var(--green);
+            line-height: 1.6
+        }
+
+        .tut-nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px
+        }
+
+        .tut-nav button {
+            padding: 6px 14px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text2);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all .2s;
+            font-weight: 500
+        }
+
+        .tut-nav button:hover,
+        .tut-nav button.active {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: rgba(6, 182, 212, 0.08)
+        }
+
+        .tutorial-btn {
+            padding: 6px 14px;
+            background: linear-gradient(135deg, var(--purple), rgba(139, 92, 246, 0.8));
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            letter-spacing: .5px
+        }
+
+        .tutorial-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3)
+        }
     </style>
 </head>
 
@@ -774,6 +975,7 @@
             <div class="account-info">
                 <span class="account-badge">Account: $500</span>
                 <span style="color:var(--text3)">Swing Trades Only | Max Risk: $50/trade</span>
+                <button class="tutorial-btn" onclick="openTutorial()">📖 Tutorial</button>
                 <button class="logout-btn" onclick="handleLogout()">Logout</button>
             </div>
         </div>
@@ -1072,6 +1274,166 @@
             if (r.stop_loss) { h += `<div class="card" style="margin-top:14px;border-color:var(--red)"><div class="card-header" style="color:var(--red)">🛑 Stop Loss</div><div style="font-size:12px;color:var(--text2);line-height:1.6">${r.stop_loss.description}</div></div>` }
             if (r.profit_target) { h += `<div class="card" style="border-color:var(--green)"><div class="card-header" style="color:var(--green)">🎯 Profit Target</div><div style="font-size:12px;color:var(--text2);line-height:1.6">${r.profit_target.description}</div></div>` }
             return h;
+        }
+    </script>
+
+    <!-- Tutorial Modal -->
+    <div class="modal-overlay" id="tutorialModal" onclick="if(event.target===this)closeTutorial()">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>📖 Options Trading Tutorial</h2>
+                <button class="modal-close" onclick="closeTutorial()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="tut-nav">
+                    <button onclick="document.getElementById('tut-tech').scrollIntoView({behavior:'smooth'})">Technical
+                        Analysis</button>
+                    <button onclick="document.getElementById('tut-opt').scrollIntoView({behavior:'smooth'})">Options
+                        Chain</button>
+                    <button onclick="document.getElementById('tut-rec').scrollIntoView({behavior:'smooth'})">Trade
+                        Recommendations</button>
+                    <button onclick="document.getElementById('tut-rules').scrollIntoView({behavior:'smooth'})">Account
+                        Guardrails</button>
+                </div>
+
+                <div class="key-insight">
+                    <strong>💡 THE CORE STRATEGY:</strong> We are looking for high-probability swing trades (holding
+                    3-10 days) to systematically grow a small $500 account. We NEVER risk more than $50 on a single
+                    trade. We rely on data, not guesses.
+                </div>
+
+                <h3 id="tut-tech">1. Technical Analysis (The "When")</h3>
+                <p>Technical analysis tells us what the stock is doing right now and where it might go next.</p>
+                <table class="tut-table">
+                    <tr>
+                        <th>Indicator</th>
+                        <th>What It Means</th>
+                        <th>Decision Rule</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Trend</strong></td>
+                        <td>Overall market direction across Daily/Weekly/Monthly timeframes.</td>
+                        <td>Strong Uptrend = favor CALL options. Strong Downtrend = favor PUT options.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Moving Averages (EMA)</strong></td>
+                        <td>Dynamic support/resistance levels.</td>
+                        <td>Price ABOVE 20/50 EMA is bullish. Price BELOW is bearish.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RSI (Momentum)</strong></td>
+                        <td>How overbought or oversold the stock is (0-100 scale).</td>
+                        <td>&gt; 70 is Overbought (careful buying calls). &lt; 30 is Oversold (possible bounce).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Support/Resistance</strong></td>
+                        <td>Key price levels where the stock tends to bounce or get rejected.</td>
+                        <td>Buy calls near Support. Buy puts near Resistance.</td>
+                    </tr>
+                </table>
+
+                <h3 id="tut-opt">2. Options Chain Intelligence (The "Smart Money")</h3>
+                <p>This is where our real edge comes from. This tells us what institutional traders and market makers
+                    are doing.</p>
+                <table class="tut-table">
+                    <tr>
+                        <th>Metric</th>
+                        <th>What It Means</th>
+                        <th>Decision Rule</th>
+                    </tr>
+                    <tr>
+                        <td><strong>IV Rank (IVR)</strong></td>
+                        <td>How expensive options are right now compared to the past year.</td>
+                        <td><strong>&lt; 30 = CHEAP</strong> (good time to buy). <strong>&gt; 70 = EXPENSIVE</strong>
+                            (avoid buying, or use spreads).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Open Interest (OI) Walls</strong></td>
+                        <td>Strikes with massive open contracts. These act as magnets or brick walls for the stock
+                            price.</td>
+                        <td>Call walls act as RESISTANCE. Put walls act as SUPPORT.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Max Pain</strong></td>
+                        <td>The price where the most options expire worthless.</td>
+                        <td>Stocks tend to drift toward Max Pain near expiration.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Delta-Adj Flow</strong></td>
+                        <td>Net institutional money flow into options today.</td>
+                        <td>&gt; +100 is bullish flow. &lt; -100 is bearish flow. Follow the big money.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unusual Activity</strong></td>
+                        <td>Sudden massive volume at a specific strike.</td>
+                        <td>Often signals insider knowledge or a huge institutional bet.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GEX (Gamma)</strong></td>
+                        <td>How market makers are hedging.</td>
+                        <td>Positive GEX = stock gets pinned/range-bound. Negative GEX = volatility expands (big moves
+                            expected).</td>
+                    </tr>
+                </table>
+
+                <h3 id="tut-rec">3. Trade Recommendations (The "Action")</h3>
+                <p>The system computes a composite score (0-100) weighting Options (45%), Technicals (30%), News (15%),
+                    and Volume (10%).</p>
+                <div class="tut-tip">
+                    <strong>Composite Score Tiers:</strong><br>
+                    🟢 <strong>80-100 (Strong Signal):</strong> High conviction trade. All indicators align.<br>
+                    🔵 <strong>60-79 (Moderate Signal):</strong> Good trade, but use smaller position size.<br>
+                    🟡 <strong>40-59 (Neutral):</strong> No clear edge. Stay on the sidelines.<br>
+                    🔴 <strong>0-39 (Avoid):</strong> Signals conflict. Do not trade.
+                </div>
+                <p>If the score is &gt;= 60, the system recommends a specific strike and expiration date targeting ~35
+                    days out (DTE) for swing trading.</p>
+
+                <h3 id="tut-rules">4. The $500 Account Guardrails</h3>
+                <p>Trading options with a small account requires extreme discipline. If a trade violates these rules,
+                    the system will block it, but still show you the ideal contract so you can see the setup.</p>
+                <table class="tut-table">
+                    <tr>
+                        <th>Rule</th>
+                        <th>Value</th>
+                        <th>Why We Do It</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Max Risk per Trade</strong></td>
+                        <td>$50 (10%)</td>
+                        <td>Never risk more than 10% of your account on one idea. Keeps you in the game.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Max Premium</strong></td>
+                        <td>$2.50/contract</td>
+                        <td>Options costing more than $2.50 ($250 total) eat up too much of your account.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Max Contracts</strong></td>
+                        <td>2</td>
+                        <td>Limits exposure while allowing you to scale out (sell 1 for profit, hold 1).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Min DTE (Days to Exp)</strong></td>
+                        <td>14 days</td>
+                        <td>Avoids rapid time decay (theta burn). Gives the swing trade time to work.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stop Loss</strong></td>
+                        <td>-40%</td>
+                        <td>Cut losers quickly. Never hold a losing option to $0.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTutorial() {
+            document.getElementById('tutorialModal').classList.add('active');
+        }
+        function closeTutorial() {
+            document.getElementById('tutorialModal').classList.remove('active');
         }
     </script>
 </body>
